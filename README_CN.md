@@ -118,6 +118,26 @@
 
 ---
 
+## 使用 Docker 运行
+
+使用 Docker 和 Docker Compose，无需在主机上安装 Python 或 Node.js。在仓库根目录执行：
+
+```bash
+docker compose up --build
+# 浏览器访问 http://127.0.0.1:8765
+```
+
+按 `Ctrl+C` 停止前台服务，也可以执行 `docker compose down`。Compose 配置仅将服务端口绑定到本机。
+
+也可以直接构建并运行镜像：
+
+```bash
+docker build -t onnx-visual-lab .
+docker run --rm -p 127.0.0.1:8765:8765 onnx-visual-lab
+```
+
+---
+
 ## 快速安装（Linux）
 
 ### 环境要求
