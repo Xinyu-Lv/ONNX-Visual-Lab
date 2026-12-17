@@ -1,0 +1,169 @@
+@import url("../source/grapher.css");
+
+:root,
+[data-theme="light"] {
+  --ox-canvas-bg: #f8fafc;
+  --ox-minimap-bg: rgba(255, 255, 255, 0.92);
+  --ox-minimap-border: #cbd5e1;
+  --ox-minimap-node: #94a3b8;
+  --ox-minimap-sel: #2563eb;
+  --ox-minimap-vp: rgba(37, 99, 235, 0.18);
+  --ox-minimap-vp-bd: #2563eb;
+}
+
+[data-theme="dark"] {
+  --ox-canvas-bg: #1e242c;
+  --ox-minimap-bg: rgba(22, 27, 34, 0.9);
+  --ox-minimap-border: #30363d;
+  --ox-minimap-node: #6e7681;
+  --ox-minimap-sel: #60a5fa;
+  --ox-minimap-vp: rgba(96, 165, 250, 0.22);
+  --ox-minimap-vp-bd: #60a5fa;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ox-canvas-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "PingFang SC";
+  font-size: 12px;
+  touch-action: none;
+  text-rendering: geometricPrecision;
+}
+
+/* Hide Netron's native chrome since ONNX Visual Lab owns toolbars & sidebars */
+#sidebar,
+#toolbar,
+#menu,
+#menu-button,
+#welcome,
+#message,
+#titlebar,
+#open-file-button,
+#open-file-dialog,
+.logo {
+  display: none !important;
+}
+
+.target {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  outline: none;
+  touch-action: pan-x pan-y;
+  background: var(--ox-canvas-bg);
+}
+
+.canvas {
+  margin: auto;
+  flex-shrink: 0;
+  text-rendering: geometricPrecision;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Search highlight & active selection enhancement */
+.oxlab-search-hit > .node.node-border,
+g.oxlab-search-hit > path.node-border {
+  stroke: #eab308 !important;
+  stroke-width: 2.6px !important;
+}
+
+.select > .node.node-border {
+  stroke: #2563eb !important;
+  stroke-width: 2.6px !important;
+}
+
+.hide-edge-labels .edge-label {
+  display: none !important;
+}
+
+/* Explicit dark-theme overrides controlled by ONNX Visual Lab toggle */
+[data-theme="dark"] .edge-path {
+  stroke: #8b949e;
+}
+[data-theme="dark"] #arrowhead {
+  fill: #8b949e;
+}
+[data-theme="dark"] #arrowhead-tunnel {
+  fill: #8b949e;
+}
+[data-theme="dark"] .edge-label {
+  fill: #c9d1d9;
+}
+[data-theme="dark"] .node path,
+[data-theme="dark"] .node line {
+  stroke: #30363d;
+}
+[data-theme="dark"] .node-item-function path,
+[data-theme="dark"] .node-argument-list > path,
+[data-theme="dark"] .node-item-input path {
+  fill: #242b35;
+}
+[data-theme="dark"] .node-item-function text,
+[data-theme="dark"] .node-item text,
+[data-theme="dark"] .node-argument > text {
+  fill: #e6edf3;
+}
+[data-theme="dark"] .node-item-type path {
+  fill: #30363d;
+}
+[data-theme="dark"] .node-item-type text {
+  fill: #f0f6fc;
+}
+[data-theme="dark"] .node-item-type-constant path,
+[data-theme="dark"] .node-item-constant path,
+[data-theme="dark"] .graph-item-input path,
+[data-theme="dark"] .graph-item-output path {
+  fill: #2d333b;
+}
+[data-theme="dark"] .node-item-type-constant text,
+[data-theme="dark"] .graph-item-input text,
+[data-theme="dark"] .graph-item-output text {
+  fill: #d0d7de;
+}
+[data-theme="dark"] .node-item-type-layer path { fill: rgb(51, 85, 136); }
+[data-theme="dark"] .node-item-type-activation path { fill: rgb(112, 41, 33); }
+[data-theme="dark"] .node-item-type-pool path { fill: rgb(51, 85, 51); }
+[data-theme="dark"] .node-item-type-normalization path { fill: rgb(51, 85, 68); }
+[data-theme="dark"] .node-item-type-dropout path { fill: rgb(69, 71, 112); }
+[data-theme="dark"] .node-item-type-shape path { fill: rgb(108, 79, 71); }
+[data-theme="dark"] .node-item-type-tensor path { fill: rgb(89, 66, 59); }
+[data-theme="dark"] .node-item-type-transform path { fill: rgb(51, 85, 68); }
+[data-theme="dark"] .node-item-type-data path { fill: rgb(85, 85, 85); }
+[data-theme="dark"] .node-item-type-quantization path { fill: rgb(80, 40, 0); }
+[data-theme="dark"] .node-item-type-attention path { fill: rgb(120, 60, 0); }
+
+[data-theme="dark"] .select > .node.node-border {
+  stroke: #60a5fa !important;
+  stroke-width: 2.6px !important;
+}
+
+/* Interactive Minimap */
+#oxlab-minimap-wrap {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  border-radius: 6px;
+  border: 1px solid var(--ox-minimap-border);
+  background: var(--ox-minimap-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 4px;
+  cursor: pointer;
+}
+
+#oxlab-minimap-wrap.hidden {
+  display: none;
+}
+
+#oxlab-minimap {
+  display: block;
+  width: 144px;
+  height: 96px;
+}

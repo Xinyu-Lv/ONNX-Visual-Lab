@@ -1,0 +1,63 @@
+# ===== Python 虚拟环境与缓存 =====
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== 前端依赖与构建产物 =====
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ===== 环境变量与密钥（严禁上传）=====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ===== 日志与临时调试文件 =====
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+
+# ===== 模型权重与私有测试数据（默认拦截，仅放行公开小示例）=====
+*.onnx
+*.onnx.data
+*.ort
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.rknn
+*.engine
+*.plan
+*.bin
+!sample_models/*.onnx
+!sample_models/*.onnx.data
+
+# ===== IDE 与本地个人工具配置 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== 操作系统生成文件 =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== 本地个人学习记录（不随开源仓库发布）=====
+docs/GITHUB_LEARNING_PROGRESS.md

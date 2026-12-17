@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONNX Visual Lab — Netron Graph Viewer</title>
+  <link rel="stylesheet" href="./oxlab-theme.css" />
+</head>
+<body class="default">
+  <div id="target" class="target" tabindex="0"></div>
+
+  <div id="oxlab-minimap-wrap">
+    <canvas id="oxlab-minimap" width="144" height="96"></canvas>
+  </div>
+
+  <!-- Hidden stub DOM elements expected by Netron view.js -->
+  <div id="sidebar" aria-hidden="true">
+    <h1 id="sidebar-title"></h1>
+    <a id="sidebar-closebutton" href="javascript:void(0)">&times;</a>
+    <div id="sidebar-content"></div>
+  </div>
+  <div id="toolbar" aria-hidden="true">
+    <button id="zoom-in-button"></button>
+    <button id="zoom-out-button"></button>
+    <button id="sidebar-model-button"></button>
+    <button id="sidebar-target-button"></button>
+    <div id="toolbar-path"><button id="toolbar-path-back-button"></button></div>
+    <div id="toolbar-navigator"><select></select></div>
+  </div>
+  <div id="menu" aria-hidden="true"></div>
+  <div id="menu-button" aria-hidden="true"></div>
+  <div id="welcome" aria-hidden="true">
+    <button id="open-file-button"></button>
+    <div id="progress-bar"></div>
+    <input id="open-file-dialog" type="file" />
+  </div>
+  <div id="message" aria-hidden="true">
+    <div id="message-text"></div>
+    <button id="message-button"></button>
+  </div>
+  <div id="titlebar" aria-hidden="true"></div>
+  <span id="version" style="display:none"></span>
+
+  <script type="module" src="./oxlab-host.js"></script>
+</body>
+</html>
