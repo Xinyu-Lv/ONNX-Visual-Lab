@@ -18,6 +18,11 @@ frontend/dist/
 frontend/.vite/
 *.tsbuildinfo
 
+# ===== 打包构建产物 (PyInstaller 等) =====
+build/
+dist/
+*.spec
+
 # ===== 环境变量与密钥（严禁上传）=====
 .env
 .env.*

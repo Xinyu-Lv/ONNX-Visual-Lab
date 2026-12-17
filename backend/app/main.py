@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -36,7 +37,7 @@ def health_check():
     return {"status": "ok", "version": "0.1.0", "app": "ONNX Visual Lab"}
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 NETRON_DIR = PROJECT_ROOT / "third_party" / "netron"
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 

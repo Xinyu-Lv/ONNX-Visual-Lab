@@ -5,6 +5,7 @@
   <p><a href="./README.md">English</a> | <b>简体中文</b></p>
 
   <p>
+    <a href="https://github.com/Xinyu-Lv/ONNX-Visual-Lab/releases"><img src="https://img.shields.io/github/v/release/Xinyu-Lv/ONNX-Visual-Lab" alt="Release" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB.svg" alt="Python 3.10+" />
     <img src="https://img.shields.io/badge/Platform-Linux%20(Ubuntu)-FCC624.svg" alt="Platform: Linux" />

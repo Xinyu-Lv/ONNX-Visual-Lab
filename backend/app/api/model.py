@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 from typing import Any, Literal
 
@@ -39,7 +40,7 @@ from ..model_inspector.teaching_adapter import adapt_node_to_teaching
 
 router = APIRouter(prefix="/api/model", tags=["model"])
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[3]))
 SAMPLES_DIR = PROJECT_ROOT / "sample_models"
 UPLOAD_ROOT = Path(tempfile.gettempdir()) / "onnx_visual_lab_uploads"
 UPLOAD_ROOT.mkdir(parents=True, exist_ok=True)
