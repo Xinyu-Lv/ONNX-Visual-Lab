@@ -116,6 +116,26 @@ Out of **227** standard ONNX operators cataloged from the local `onnx` schema:
 
 ---
 
+## Run with Docker
+
+Docker and Docker Compose let you run ONNX Visual Lab without installing Python or Node.js on the host. From the repository root, build and start the app with:
+
+```bash
+docker compose up --build
+# Open http://127.0.0.1:8765
+```
+
+Press `Ctrl+C` to stop the foreground service, or use `docker compose down`. The Compose configuration binds the service to localhost only.
+
+To run the image directly instead:
+
+```bash
+docker build -t onnx-visual-lab .
+docker run --rm -p 127.0.0.1:8765:8765 onnx-visual-lab
+```
+
+---
+
 ## Quick Installation (Linux)
 
 ### Prerequisites
